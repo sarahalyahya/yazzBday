@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>hbd!</title>
+</head>
+<body>
+
+<audio id="bg" autoplay loop muted>
+  <source src="underdasea.mp3" type="audio/mpeg">
+  
+</audio>
+
+
+
+    <div class="scene" id="scene">
+        <button id="unmuteBtn"  style=" cursor:pointer; z-index:4; position: absolute; margin: 1rem;font-size: 1rem;" onclick="unmuteBtn.style.display='none'; bg.muted=false; bg.play()">🔇🚫</button>
+  <div class="sky">
+
+    <div class="sun"></div>
+ <div id="sky-balloon-1" class="sky-balloon"  can-grow style="left: 15%; top: 12%;">🎈</div>
+  <div id="sky-balloon-2" class="sky-balloon"  can-grow style="left: 62%; top: 8%;">🎈</div>
+  <div id="sky-balloon-3" class="sky-balloon"  can-grow style="left: 40%; top: 20%;">🎈</div>
+  <div id="sky-balloon-4" class="sky-balloon"  can-grow style="left: 8%; top: 30%;">🎈</div>
+  <div id="sky-balloon-5" class="sky-balloon"  can-grow style="left: 80%; top: 30%;">🎈</div>
+  <div id="sky-balloon-6" class="sky-balloon"  can-grow style="left: 30%; top: 48%;">🎈</div>
+
+  <div class="bunting">
+    <span class="flag">H</span><span class="flag">A</span><span class="flag">P</span><span class="flag">P</span><span class="flag">Y</span><span class="flag"> </span><span class="flag">B</span><span class="flag">D</span><span class="flag">A</span><span class="flag">Y</span><span class="flag"> </span><span class="flag">Y</span><span class="flag">A</span><span class="flag">Z</span><span class="flag">Z</span><span class="flag">!</span>
+  </div>
+
+
+    <div class="messageBoard">
+    <textarea
+   id="messageBoard" can-mirror placeholder="message board!"> </textarea>
+    </div>
+  
+  </div>
+ 
+  <div class="sea" id="sea"></div>
+ 
+  <div class="shoreline">
+    <svg viewBox="0 0 1000 40" preserveAspectRatio="none">
+      <path d="M0,20 Q250,0 500,20 T1000,20 L1000,40 L0,40 Z" fill="#f2dfae"></path>
+    </svg>
+  </div>
+ 
+  <div class="sand" id="sand">
+
+<div id="shell-1" class="shell" can-move style="left: 30%; top: 48%;">🐚</div>
+  <div id="shell-2" class="shell" can-move style="left: 55%; top: 52%;">🐚</div>
+  <div id="shell-3" class="shell" can-move style="left: 18%; top: 64%;">⭐</div>
+  <div id="shell-4" class="shell" can-move style="left: 72%; top: 70%;">🪸</div>
+  <div id="shell-5" class="shell" can-move style="left: 42%; top: 43%;">🐚</div>
+  <div id="shell-6" class="shell" can-move style="left: 70%; top: 52%;">⭐</div>
+  <div id="shell-7" class="shell" can-move style="left: 17%; top: 60%;">⭐</div>
+  <div id="shell-8" class="shell" can-move style="left: 90%; top: 45%;">🪸</div>
+
+    <div id="towel-1" class="towel" can-move style="left: 45%; top: 60%; --towel-a: #ff6f59; --towel-b: #fff4e0;"></div>
+    <div id="towel-2" class="towel" can-move  style=" left:55%; top:60%;--towel-a: #1e7fa3; --towel-b: #eaf6f6;"></div>
+    <div id="towel-3" class="towel" can-move style="left: 65%; top: 60%; --towel-a: #ff6f59; --towel-b: #fff4e0;"></div>
+    <div id="towel-4" class="towel" can-move  style=" left:75%; top:60%;--towel-a: #1e7fa3; --towel-b: #eaf6f6;"></div>
+
+
+    </div>
+    </div>
+
+
+      <div class="creature-picker" id="creaturePicker">
+    <button data-emoji="🐟">🐟</button>
+    <button data-emoji="🐠">🐠</button>
+    <button data-emoji="🐡">🐡</button>
+    <button data-emoji="🐬">🐬</button>
+    <button data-emoji="🦈">🦈</button>
+    <button data-emoji="🐙">🐙</button>
+    <button data-emoji="🦑">🦑</button>
+    <button data-emoji="🦀">🦀</button>
+  </div>
+
+    
+
+    <!-- <div class="title">happy birthday yazz! 🐚</div> -->
+
+    
+  <style>
+
+    :root {
+    --sky-top: #ffcf9c;
+    --sky-bottom: #ff9d76;
+    --sea-near: #1e7fa3;
+    --sea-far: #0c4b6b;
+    --sand: #f2dfae;
+    --sand-shadow: #e0c78e;
+    --sun: #fff1c9;
+    --foam: #eaf6f6;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body {
+    height: 100%;
+    overflow: hidden;
+    font-family: "Nunito", -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--sky-bottom);
+  }
+ 
+  .scene {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+  }
+ 
+
+  .sky {
+    position: absolute;
+    inset: 0;
+    height: 58%;
+    background: linear-gradient(to bottom, var(--sky-top), var(--sky-bottom));
+  }
+  .sun {
+    position: absolute;
+    top: 14%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, #fffdf3, var(--sun) 60%, #ffdca3 100%);
+    box-shadow: 0 0 60px 20px rgba(255, 220, 163, 0.55);
+  }
+
+    .sky-balloon {
+    position: absolute;
+    font-size: 34px;
+    user-select: none;
+    z-index: 2;
+    filter: drop-shadow(0 4px 5px rgba(0,0,0,0.15));
+    touch-action: none;
+    animation: drift 5s ease-in-out infinite;
+  }
+
+    .bunting {
+    position: absolute;
+    top: 2%;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    z-index: 6;
+    pointer-events: none;
+     gap: 0.5rem;
+  }
+  .bunting .flag {
+    position: relative;
+    width: 57px;
+    height: 65px;
+    margin: 0 -1px;
+   
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding-top: 8px;
+    font-weight: 800;
+    font-size: 20px;
+    color: #fff;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.25);
+  }
+  .bunting .flag:nth-child(6n+1) { background: #ff6f59; }
+  .bunting .flag:nth-child(6n+2) { background: #ffb98a; }
+  .bunting .flag:nth-child(6n+3) { background: #1e7fa3; }
+  .bunting .flag:nth-child(6n+4) { background: #f2c14e; }
+  .bunting .flag:nth-child(6n+5) { background: #4fb0a5; }
+  .bunting .flag:nth-child(6n+6) { background: #e0607e; }
+
+
+.messageBoard{
+    position: absolute;
+    left: 85%;
+    bottom: 35%;
+    transform: translateX(-50%);
+    width: min(88%, 420px);
+    z-index: 6;
+    background: rgba(255, 250, 240, 0.9);
+    border: 2px solid rgba(107, 53, 32, 0.15);
+    border-radius: 14px;
+    padding: 12px 14px 10px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.18);
+
+}
+textarea {
+    width: 100%;
+    min-height: 70px;
+    resize: vertical;
+    border: none;
+    background: transparent;
+    font-family: inherit;
+    font-size: 14px;
+    color: #0032b0;
+    outline: none;
+    line-height: 1.4;
+  }
+
+
+   
+  .sea {
+    position: absolute;
+    left: 0; right: 0;
+    top: 38%;
+    height: 34%;
+    background: linear-gradient(to bottom, var(--sea-far), var(--sea-near));
+    overflow: hidden;
+  }
+  .sea::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      100deg,
+      rgba(255,255,255,0.05) 0px,
+      rgba(255,255,255,0.05) 2px,
+      transparent 2px,
+      transparent 40px
+    );
+    animation: shimmer 6s linear infinite;
+  }
+  @keyframes shimmer {
+    from { transform: translateX(0); }
+    to { transform: translateX(80px); }
+  }
+ 
+  .shoreline {
+    position: absolute;
+    left: 0; right: 0;
+    top: 68%;
+    height: 40px;
+  }
+  .shoreline svg { width: 100%; height: 100%; display: block; }
+ 
+  
+  .sand {
+    position: absolute;
+    left: 0; right: 0; bottom: 0;
+    top: 70%;
+    background-image: url(sand.svg) ;
+    /* background:  */
+    
+  }
+ 
+  .sand .grain {
+    position: absolute;
+    width: 3px; height: 3px;
+    border-radius: 50%;
+    background: rgba(150, 120, 70, 0.25);
+  }
+    .shell {
+    position: absolute;
+    font-size: 26px;
+    cursor: grab;
+    user-select: none;
+    z-index: 4;
+    filter: drop-shadow(0 2px 2px rgba(0,0,0,0.2));
+    touch-action: none;
+  }
+  .shell:active { cursor: grabbing; }
+
+    .towel {
+    position: absolute;
+    width: 84px;
+    height: 50px;
+    border-radius: 4px;
+    cursor: grab;
+    touch-action: none;
+    z-index: 3;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.18);
+    background: repeating-linear-gradient(
+      90deg,
+      var(--towel-a, #ff6f59) 0px,
+      var(--towel-a, #ff6f59) 12px,
+      var(--towel-b, #fff4e0) 12px,
+      var(--towel-b, #fff4e0) 24px
+    );
+  }
+  .towel::after {
+    content: "";
+    position: absolute;
+    inset: 6px;
+    border: 2px solid rgba(255,255,255,0.5);
+    border-radius: 2px;
+  }
+  .towel:active { cursor: grabbing; }
+
+  @keyframes zone-spin {
+    to {
+      transform: rotate(360deg) scale(3);
+    }
+  }
+
+ 
+
+  /* .title{
+    position: absolute;
+    top: 6%;
+    left: 50%;
+    transform: translateX(-50%);
+    color: #6b3520;
+    font-size: clamp(22px, 4vw, 34px);
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    text-shadow: 0 2px 8px rgba(255,255,255,0.4);
+    z-index: 5;
+    text-align: center;
+    pointer-events: none;
+
+  } */
+
+
+   
+  .remote-fish-cursor {
+    position: relative;
+    width: 24px;
+    height: 24px;
+    
+    margin: -12px 0 0 -12px;
+  }
+  .remote-fish-cursor::before {
+    content: var(--fish, "●");
+    font-size: 22px;
+   
+    /* filter: drop-shadow(0 2px 3px rgba(0,0,0,0.3)); */
+    line-height: 1;
+    display: inline-block;
+    animation: bob 1.6s ease-in-out infinite;
+  }
+  @keyframes bob {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-3px); }
+  }
+ 
+  /* creature picker */
+  .creature-picker {
+    position: absolute;
+    left: 3%;
+    bottom: 3%;
+    z-index: 6;
+    display: flex;
+    gap: 6px;
+    background: rgba(255,255,255,0.55);
+    backdrop-filter: blur(4px);
+    border: 1px solid rgba(255,255,255,0.7);
+    padding: 6px 8px;
+    border-radius: 999px;
+  }
+  .creature-picker button {
+    all: unset;
+    cursor: pointer;
+    font-size: 18px;
+    width: 26px;
+    height: 26px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    transition: transform 0.15s ease, background 0.15s ease;
+  }
+  .creature-picker button:hover {
+    transform: scale(1.15);
+    background: rgba(255,255,255,0.6);
+  }
+  .creature-picker button.selected {
+    background: rgba(255,255,255,0.85);
+    box-shadow: 0 0 0 2px #ff6f59;
+  }
+
+
+  </style>
+
+
+<script type="module">
+    import { playhtml } from 'https://unpkg.com/playhtml';
+
+    const MARINE_EMOJI = ['🐟', '🐠', '🐡', '🐬', '🦈', '🐙', '🦑', '🦀', '🪼'];
+
+   playhtml.init({
+    developmentMode: true, 
+    cursors: {
+      enabled: true,
+      room: "page",
+      cursorStyle: "none",
+
+            getCursorStyle: (presence) => {
+        const name = presence.playerIdentity?.name || '';
+        if (MARINE_EMOJI.includes(name)) {
+          return { '--fish': `"${name}"` };
+        }
+        return {};
+      },
+            onCustomCursorRender: (connectionId, element) => {
+        if (element) return element; // reuse if playhtml already made one
+        const el = document.createElement('div');
+        el.className = 'remote-fish-cursor';
+        return el;
+      },
+    
+
+
+    },
+    
+  });
+    window.cursors?.on('allColors', (colors) => {
+    const countEl = document.getElementById('peopleCount');
+    if (countEl) countEl.textContent = Math.max(colors.length, 1);
+  });
+  // set initial count once cursors are ready
+  setTimeout(() => {
+    const countEl = document.getElementById('peopleCount');
+    if (countEl && window.cursors?.allColors) {
+      countEl.textContent = Math.max(window.cursors.allColors.length, 1);
+    }
+  }, 800);
+
+  </script>
+  <script>
+    const myCursor = document.createElement('div');
+  myCursor.className = 'fish';
+  myCursor.textContent = '🐟';
+  scene.appendChild(myCursor);
+ 
+  let myEmoji = '🐟';
+  let mx = window.innerWidth / 2;
+  let my = window.innerHeight / 2;
+ 
+  function positionCursor(x, y) {
+    mx = x;
+    my = y;
+    myCursor.style.transform = `translate(${x}px, ${y}px) translate(-50%, -50%)`;
+  }
+ 
+  window.addEventListener('mousemove', (e) => positionCursor(e.clientX, e.clientY));
+  window.addEventListener('touchmove', (e) => {
+    const t = e.touches[0];
+    if (t) positionCursor(t.clientX, t.clientY);
+  }, { passive: true });
+ 
+  // ---- CREATURE PICKER ----
+  const picker = document.getElementById('creaturePicker');
+  picker.addEventListener('click', (e) => {
+    const btn = e.target.closest('button');
+    if (!btn) return;
+ 
+    myEmoji = btn.dataset.emoji;
+    myCursor.textContent = myEmoji;
+ 
+    // broadcast the choice — playhtml syncs playerIdentity.name to everyone,
+    // and getCursorStyle() on other people's pages reads it to render your cursor
+    if (window.cursors) window.cursors.name = myEmoji;
+ 
+    picker.querySelectorAll('button').forEach(b => b.classList.remove('selected'));
+    btn.classList.add('selected');
+  });
+
+
+
+  </script>
+</body>
+
+</html>
